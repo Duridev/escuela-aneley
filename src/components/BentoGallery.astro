@@ -19,10 +19,10 @@ import PhotoGallery from './PhotoGallery.astro';
       </p>
     </div>
 
-    <!-- Bento Grid Container -->
-    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[260px] sm:auto-rows-[280px]">
-      <!-- Bento Item 1: Aikido en el Dojo (Large: span 2 cols, span 2 rows) -->
-      <div class="md:col-span-2 md:row-span-2 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
+    <!-- Bento Grid Container (4 balanced cards: 2x2 + 1x2 + 1x1 + 1x1 on lg) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[260px] sm:auto-rows-[280px]">
+      <!-- Bento Item 1: Aikido en el Dojo (Large: span 2 cols, span 2 rows on lg) -->
+      <div class="md:col-span-2 lg:col-span-2 lg:row-span-2 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
         <img
           src="/aikido-en-el-dojo.jpg"
           alt="Estudiantes practicando Aikido en el Dojo de Aneley"
@@ -57,8 +57,8 @@ import PhotoGallery from './PhotoGallery.astro';
         </div>
       </div>
 
-      <!-- Bento Item 2: Taller de Pintura y Cerámica (span 1 col, span 2 rows on desktop) -->
-      <div class="md:col-span-1 lg:col-span-1 md:row-span-2 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
+      <!-- Bento Item 2: Expresión Libre (span 1 col, span 2 rows on lg) -->
+      <div class="md:col-span-1 lg:col-span-1 lg:row-span-2 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
         <img
           src="/expresion-libre.jpg"
           alt="Expresión libre y creación en taller de arte en Aneley"
@@ -85,8 +85,8 @@ import PhotoGallery from './PhotoGallery.astro';
         </div>
       </div>
 
-      <!-- Bento Item 3: Huerta (span 1 col, span 1 row) -->
-      <div class="md:col-span-1 lg:col-span-1 md:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
+      <!-- Bento Item 3: Huerta Escolar (span 1 col, span 1 row) -->
+      <div class="md:col-span-1 lg:col-span-1 lg:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
         <img
           src="/huerta-escolar.jpg"
           alt="Niños trabajando la tierra y cuidando la huerta escolar en Limache"
@@ -112,63 +112,8 @@ import PhotoGallery from './PhotoGallery.astro';
         </div>
       </div>
 
-      <!-- Bento Item 4: Literatura & Asambleas en Ronda (span 1 col, span 1 row) -->
-      <div class="md:col-span-1 lg:col-span-1 md:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
-        <img
-          src="/cuentacuentos.jpg"
-          alt="Rincón literario y cuentacuentos en Aneley"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-aneley-purple/90 via-black/30 to-transparent"></div>
-
-        <div class="absolute top-4 left-4">
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-aneley-purple text-white text-sm font-heading font-bold">
-            <span>📖</span> Rincón Literario
-          </span>
-        </div>
-
-        <div class="absolute bottom-4 left-4 right-4 text-white">
-          <h3 class="font-heading font-bold text-lg text-white">
-            Cuentacuentos
-          </h3>
-          <p class="text-sm text-white/95">
-            Historias bajo los árboles y amor por los libros.
-          </p>
-        </div>
-      </div>
-
-      <!-- Bento Item 5: Cocina Consciente & Vida Comunitaria (span 2 cols or 4 cols) -->
-      <div class="md:col-span-2 lg:col-span-2 md:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
-        <img
-          src="/alimentacion-saludable-y-encuentros-familiares.jpg"
-          alt="Alimentación saludable y encuentros familiares en Aneley"
-          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-          loading="lazy"
-          decoding="async"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-aneley-purple-deep/85 via-black/30 to-transparent"></div>
-
-        <div class="absolute top-4 left-4">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-aneley-purple text-sm font-heading font-bold shadow-sm">
-            <span>🍲</span> Cocina & Co-Crianza
-          </span>
-        </div>
-
-        <div class="absolute bottom-4 left-5 right-5 text-white">
-          <h3 class="font-heading font-bold text-lg sm:text-xl text-white mb-1">
-            Alimentación Saludable & Encuentros Familiares
-          </h3>
-          <p class="text-sm text-white/90">
-            Amasado de pan integral, ensaladas de la huerta y mingas
-            comunitarias de fin de semana.
-          </p>
-        </div>
-      </div>
-
-      <!-- Bento Item 6: Ciencia & Exploración Científica (span 2 cols) -->
-      <div class="md:col-span-1 lg:col-span-2 md:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
+      <!-- Bento Item 4: Ciencia en Vivo (span 2 cols on md, span 1 col & 1 row on lg) -->
+      <div class="md:col-span-2 lg:col-span-1 lg:row-span-1 relative rounded-3xl overflow-hidden group shadow-card border-2 border-white/80">
         <img
           src="/pequenos-cientificos-del-valle.jpg"
           alt="Pequeños científicos del valle explorando la naturaleza en Aneley"
@@ -184,13 +129,13 @@ import PhotoGallery from './PhotoGallery.astro';
           </span>
         </div>
 
-        <div class="absolute bottom-4 left-5 right-5 text-white">
-          <h3 class="font-heading font-bold text-lg sm:text-xl text-white mb-1">
+        <div class="absolute bottom-4 left-4 right-4 text-white">
+          <h3 class="font-heading font-bold text-lg text-white mb-1">
             Pequeños Científicos del Valle
           </h3>
           <p class="text-sm text-white/90">
-            Lupas, colecciones de insectos, experimentos de física elemental y
-            meteorología local.
+            Lupas, observación de la naturaleza, experimentos y exploración
+            científica.
           </p>
         </div>
       </div>
