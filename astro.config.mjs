@@ -6,5 +6,5 @@ export default defineConfig({
   integrations: [tailwind({
     applyBaseStyles: false
   })],
-  site: 'https://escuela-aneley.cl',
+  site: 'https://aneleyescuelalibre.cl',
 });

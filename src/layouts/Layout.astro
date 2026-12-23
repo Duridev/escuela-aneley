@@ -11,7 +11,7 @@ const {
   image = "/hero.jpg",
 } = Astro.props;
 
-const siteURL = Astro.site || new URL("https://escuela-aneley.cl");
+const siteURL = Astro.site || new URL("https://aneleyescuelalibre.cl");
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const socialImageURL = new URL(image, siteURL).href;
 const logoURL = new URL("/logo-aneley.webp", siteURL).href;
@@ -21,18 +21,18 @@ const structuredData = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://escuela-aneley.cl/#website",
-      "url": "https://escuela-aneley.cl/",
+      "@id": "https://aneleyescuelalibre.cl/#website",
+      "url": "https://aneleyescuelalibre.cl/",
       "name": "Aneley · Escuela Libre y Feliz",
       "description": description,
       "inLanguage": "es-CL"
     },
     {
       "@type": ["School", "EducationalOrganization"],
-      "@id": "https://escuela-aneley.cl/#school",
+      "@id": "https://aneleyescuelalibre.cl/#school",
       "name": "Aneley · Escuela Libre y Feliz",
       "alternateName": "Escuela Aneley Limache",
-      "url": "https://escuela-aneley.cl/",
+      "url": "https://aneleyescuelalibre.cl/",
       "logo": logoURL,
       "image": [socialImageURL, logoURL],
       "description": description,
@@ -78,7 +78,7 @@ const structuredData = {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://escuela-aneley.cl/#faq",
+      "@id": "https://aneleyescuelalibre.cl/#faq",
       "mainEntity": [
         {
           "@type": "Question",
