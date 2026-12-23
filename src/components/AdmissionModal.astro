@@ -106,8 +106,13 @@ const admissionSteps = [
       </div>
     </div>
 
-    <!-- Scrollable Body with Custom Rounded Scrollbar -->
-    <div class="modal-scroll-area flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-7">
+    <!-- Scrollable Body Wrapper -->
+    <div class="relative flex-1 min-h-0 flex flex-col">
+      <!-- Scrollable Body with Custom Rounded Scrollbar -->
+      <div
+        id="admission-modal-scroll"
+        class="modal-scroll-area flex-1 overflow-y-auto px-5 py-6 sm:px-8 sm:py-7"
+      >
       <p class="font-heading font-extrabold text-smm sm:text-base text-aneley-text mb-5">
         Nuestro proceso de admisión cuenta con los siguientes pasos:
       </p>
@@ -168,36 +173,74 @@ const admissionSteps = [
           Cerrar
         </button>
       </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator (visible only when more content is below) -->
+      <div
+        id="admission-scroll-hint"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#FDFBF7] via-[#FDFBF7]/90 to-transparent flex items-end justify-center pb-2.5 transition-opacity duration-300 opacity-0"
+        aria-hidden="true"
+      >
+        <button
+          type="button"
+          id="admission-scroll-hint-btn"
+          tabindex="-1"
+          class="pointer-events-none inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-aneley-purple text-white text-xs font-heading font-bold shadow-md hover:bg-aneley-purple-deep transition-colors"
+        >
+          <span>Desliza para ver más</span>
+          <svg
+            class="w-3.5 h-3.5 animate-bounce"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+            ></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </div>
 
 <style>
   .modal-scroll-area {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(107, 45, 130, 0.35) transparent;
+    scrollbar-gutter: stable;
+  }
+
+  /* Firefox & browsers without ::-webkit-scrollbar support */
+  @supports not selector(::-webkit-scrollbar) {
+    .modal-scroll-area {
+      scrollbar-width: auto;
+      scrollbar-color: #6B2D82 #ECE4F2;
+    }
   }
 
   .modal-scroll-area::-webkit-scrollbar {
-    width: 8px;
+    width: 12px;
   }
 
   .modal-scroll-area::-webkit-scrollbar-track {
-    background: rgba(107, 45, 130, 0.06);
+    background: rgba(107, 45, 130, 0.14);
     border-radius: 9999px;
-    margin-top: 12px;
-    margin-bottom: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 
   .modal-scroll-area::-webkit-scrollbar-thumb {
-    background: rgba(107, 45, 130, 0.32);
+    background: rgba(107, 45, 130, 0.72);
     border-radius: 9999px;
     border: 2px solid transparent;
     background-clip: content-box;
   }
 
-  .modal-scroll-area::-webkit-scrollbar-thumb:hover {
-    background: rgba(107, 45, 130, 0.55);
+  .modal-scroll-area::-webkit-scrollbar-thumb:hover,
+  .modal-scroll-area::-webkit-scrollbar-thumb:active {
+    background: #6B2D82;
     border: 2px solid transparent;
     background-clip: content-box;
   }
@@ -206,6 +249,9 @@ const admissionSteps = [
 <script>
   const modal = document.getElementById("admission-modal");
   const panel = document.getElementById("admission-modal-panel");
+  const scrollArea = document.getElementById("admission-modal-scroll");
+  const scrollHint = document.getElementById("admission-scroll-hint");
+  const scrollHintBtn = document.getElementById("admission-scroll-hint-btn");
   const closeBtn = document.getElementById("close-admission-modal");
   const dismissBtn = document.getElementById("dismiss-admission-modal");
   const ctaBtn = document.getElementById("admission-cta-btn");
@@ -213,23 +259,55 @@ const admissionSteps = [
 
   const STORAGE_KEY = "aneley_matriculas_2027_seen";
 
+  function updateScrollHint() {
+    if (!scrollArea || !scrollHint || !scrollHintBtn) return;
+    const hasMoreBelow =
+      scrollArea.scrollHeight - scrollArea.clientHeight - scrollArea.scrollTop > 16;
+
+    if (hasMoreBelow) {
+      scrollHint.classList.remove("opacity-0");
+      scrollHint.classList.add("opacity-100");
+      scrollHintBtn.classList.remove("pointer-events-none");
+      scrollHintBtn.classList.add("pointer-events-auto");
+    } else {
+      scrollHint.classList.remove("opacity-100");
+      scrollHint.classList.add("opacity-0");
+      scrollHintBtn.classList.remove("pointer-events-auto");
+      scrollHintBtn.classList.add("pointer-events-none");
+    }
+  }
+
   function openAdmissionModal() {
     if (!modal || !panel) return;
     modal.classList.remove("hidden");
     modal.classList.add("flex");
     document.body.style.overflow = "hidden";
+    if (scrollArea) scrollArea.scrollTop = 0;
     requestAnimationFrame(() => {
       modal.classList.remove("opacity-0");
       modal.classList.add("opacity-100");
       panel.classList.remove("scale-95");
       panel.classList.add("scale-100");
+      updateScrollHint();
     });
+    window.setTimeout(updateScrollHint, 320);
     try {
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // ignore storage errors in restricted contexts
     }
   }
+
+  scrollArea?.addEventListener("scroll", updateScrollHint, { passive: true });
+  window.addEventListener("resize", updateScrollHint, { passive: true });
+
+  scrollHintBtn?.addEventListener("click", () => {
+    if (!scrollArea) return;
+    scrollArea.scrollBy({
+      top: Math.max(220, scrollArea.clientHeight * 0.65),
+      behavior: "smooth",
+    });
+  });
 
   function closeAdmissionModal() {
     if (!modal || !panel) return;
