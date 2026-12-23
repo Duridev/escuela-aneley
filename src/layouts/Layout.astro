@@ -7,14 +7,14 @@ interface Props {
 
 const {
   title = "Aneley · Escuela Libre y Feliz en Limache | 1° a 8° Básico",
-  description = "Espacio educativo libre y feliz en Limache (1° a 8° básico). Educación vivencial, amigable y significativa en cocrianza con las familias bajo el Método Lefebre Lever y exámenes libres MINEDUC.",
-  image = "/hero.jpg",
+  description = "Escuela libre y feliz en Limache (1° a 8° básico). Educación alternativa con Método Lefebre Lever, cocrianza y exámenes libres MINEDUC. ¡Agenda tu visita!",
+  image = "/og-aneley.jpg",
 } = Astro.props;
 
 const siteURL = Astro.site || new URL("https://aneleyescuelalibre.cl");
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const socialImageURL = new URL(image, siteURL).href;
-const logoURL = new URL("/logo-aneley.webp", siteURL).href;
+const logoURL = new URL("/favicon-512x512.png", siteURL).href;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -24,16 +24,23 @@ const structuredData = {
       "@id": "https://aneleyescuelalibre.cl/#website",
       "url": "https://aneleyescuelalibre.cl/",
       "name": "Aneley · Escuela Libre y Feliz",
+      "alternateName": ["Aneley Escuela Libre y Feliz", "Escuela Aneley Limache", "Aneley"],
       "description": description,
-      "inLanguage": "es-CL"
+      "inLanguage": "es-CL",
+      "publisher": { "@id": "https://aneleyescuelalibre.cl/#school" }
     },
     {
       "@type": ["School", "EducationalOrganization"],
       "@id": "https://aneleyescuelalibre.cl/#school",
       "name": "Aneley · Escuela Libre y Feliz",
-      "alternateName": "Escuela Aneley Limache",
+      "alternateName": ["Escuela Aneley Limache", "Aneley Escuela Libre"],
       "url": "https://aneleyescuelalibre.cl/",
-      "logo": logoURL,
+      "logo": {
+        "@type": "ImageObject",
+        "url": logoURL,
+        "width": 512,
+        "height": 512
+      },
       "image": [socialImageURL, logoURL],
       "description": description,
       "foundingDate": "2018",
@@ -43,6 +50,22 @@ const structuredData = {
       ],
       "telephone": "+56956240280",
       "email": "Aneleylibreyfeliz@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+56956240280",
+          "contactType": "admissions",
+          "areaServed": "CL",
+          "availableLanguage": "Spanish"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+56979050649",
+          "contactType": "customer service",
+          "areaServed": "CL",
+          "availableLanguage": "Spanish"
+        }
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Condell 877",
@@ -56,19 +79,33 @@ const structuredData = {
         "latitude": -32.9886301,
         "longitude": -71.2645447
       },
+      "hasMap": "https://maps.google.com/?q=-32.9886301,-71.2645447",
       "areaServed": [
         { "@type": "City", "name": "Limache" },
         { "@type": "City", "name": "Olmué" },
         { "@type": "City", "name": "Quillota" },
         { "@type": "City", "name": "Villa Alemana" },
-        { "@type": "City", "name": "Quilpué" }
+        { "@type": "City", "name": "Quilpué" },
+        { "@type": "AdministrativeArea", "name": "Provincia de Marga Marga" },
+        { "@type": "AdministrativeArea", "name": "Región de Valparaíso" }
+      ],
+      "knowsAbout": [
+        "Método Lefebre Lever",
+        "Educación Libre y Feliz",
+        "Educación Alternativa",
+        "Educación Respetuosa",
+        "Exámenes Libres MINEDUC",
+        "Enseñanza Básica 1° a 8° Básico",
+        "Cocrianza",
+        "Huerta Escolar",
+        "Aikido"
       ],
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "08:00",
-          "closes": "13:45"
+          "closes": "14:00"
         }
       ],
       "sameAs": [
@@ -98,10 +135,18 @@ const structuredData = {
         },
         {
           "@type": "Question",
+          "name": "¿Cuáles son los horarios y jornadas de la escuela?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nuestro espacio opera de lunes a viernes entre 08:00 y 13:00/13:45 hrs. Contamos con jornada de mañanas para actividades pedagógicas centrales, huerto y proyectos, y opciones de talleres extracurriculares de tarde (artes visuales y artes marciales)."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "¿Cómo es el proceso de admisión y visita guiada?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No realizamos exámenes de admisión ni entrevistas selectivas. El proceso comienza con una visita y conversación con la familia para compartir nuestra filosofía educativa, seguida de una jornada de adaptación vivencial para que el niño o niña conozca el espacio."
+            "text": "No realizamos exámenes de admisión ni entrevistas selectivas. El proceso comienza con una visita y conversación con la familia para compartir nuestra filosofía educativa, seguida de una jornada de adaptación vivencial gratuita para que el niño o niña conozca el espacio."
           }
         },
         {
@@ -124,15 +169,20 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#6B2D82" />
-    <link rel="icon" type="image/webp" href="/logo-aneley.webp" />
-    <link rel="apple-touch-icon" href="/logo-aneley.webp" />
+    <!-- Favicons (Google Search, Desktop, iOS & Android) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- SEO Primary Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="escuela libre limache, escuela alternativa limache, escuela libre y feliz limache, metodo lefebre lever chile, educacion respetuosa limache, examenes libres mineduc basica, colegio alternativo olmue quillota villa alemana, enseñanza basica alternativa valparaiso" />
+    <meta name="keywords" content="aneley escuela libre, escuela libre limache, escuela libre y feliz limache, escuela alternativa limache, colegio alternativo limache, metodo lefebre lever limache, metodo lefebre lever chile, educacion respetuosa limache, educacion libre valparaiso, examenes libres mineduc basica, escuela sin notas limache, cocrianza escuela limache, escuela libre olmue, colegio alternativo quillota villa alemana quilpue, enseñanza basica alternativa marga marga, matriculas escuela libre 2027" />
     <meta name="author" content="Aneley · Escuela Libre y Feliz" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalURL.href} />
@@ -149,6 +199,9 @@ const structuredData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Niños y niñas aprendiendo en Aneley Escuela Libre y Feliz en Limache" />
     <meta property="og:locale" content="es_CL" />
     <meta property="og:site_name" content="Aneley · Escuela Libre y Feliz" />

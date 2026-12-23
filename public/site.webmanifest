@@ -1,0 +1,24 @@
+{
+  "name": "Aneley · Escuela Libre y Feliz",
+  "short_name": "Aneley",
+  "description": "Escuela libre y feliz en Limache (1° a 8° básico). Educación alternativa con Método Lefebre Lever y exámenes libres MINEDUC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FDFCF7",
+  "theme_color": "#6B2D82",
+  "lang": "es-CL",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
